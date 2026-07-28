@@ -14,11 +14,19 @@ export function Projects({ onCreateProject }: { onCreateProject: () => void }) {
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
-      const matchesQuery = `${p.name} ${p.client} ${p.residentialComplex}`.toLowerCase().includes(query.toLowerCase())
-      const matchesStatus = status === 'Усі статуси' || p.status === status
+      const searchText = `
+        ${p.name ?? ''}
+        ${p.client ?? ''}
+        ${p.residentialComplex ?? ''}
+      `.toLowerCase()
+
+      const matchesQuery = searchText.includes(query.toLowerCase())
+      const matchesStatus =
+        status === 'Усі статуси' || p.status === status
+
       return matchesQuery && matchesStatus
     })
-  }, [query, status])
+  }, [projects, query, status])
 
   return (
     <div>
@@ -26,15 +34,29 @@ export function Projects({ onCreateProject }: { onCreateProject: () => void }) {
         title="Проєкти"
         description={`${projects.length} проєкти загалом`}
         actions={
-          <Button variant="primary" size="sm" onClick={onCreateProject}>
-            <Plus className="h-4 w-4" /> Створити проєкт
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onCreateProject}
+          >
+            <Plus className="h-4 w-4" />
+            Створити проєкт
           </Button>
         }
       />
 
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <SearchInput value={query} onChange={setQuery} placeholder="Пошук проєктів, клієнтів, ЖК…" />
-        <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-44">
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder="Пошук проєктів, клієнтів, ЖК…"
+        />
+
+        <Select
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          className="w-44"
+        >
           <option>Усі статуси</option>
           <option>Новий</option>
           <option>В роботі</option>
@@ -48,15 +70,24 @@ export function Projects({ onCreateProject }: { onCreateProject: () => void }) {
           title="Проєктів не знайдено"
           description="Спробуйте змінити критерії пошуку або створіть новий проєкт."
           action={
-            <Button variant="secondary" size="sm" onClick={onCreateProject}>
-              <Plus className="h-4 w-4" /> Створити проєкт
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onCreateProject}
+            >
+              <Plus className="h-4 w-4" />
+              Створити проєкт
             </Button>
           }
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+            <ProjectCard
+              key={p.id}
+              project={p}
+              index={i}
+            />
           ))}
         </div>
       )}
