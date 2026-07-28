@@ -4,9 +4,11 @@ import { PageHeader, SearchInput, EmptyState } from '@/components/ui/Common'
 import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { ProjectCard } from '@/components/projects/ProjectCard'
-import { projects } from '@/data/mockData'
+import { useEstimate } from '@/context/EstimateContext'
 
 export function Projects({ onCreateProject }: { onCreateProject: () => void }) {
+  const { projects } = useEstimate()
+
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('Усі статуси')
 
