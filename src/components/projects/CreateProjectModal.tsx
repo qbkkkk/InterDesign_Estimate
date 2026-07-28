@@ -155,9 +155,9 @@ export function CreateProjectModal({
       console.error(error)
 
       toast(
-        'Помилка створення проєкту',
-        'error'
-      )
+  'Помилка створення проєкту',
+  'warning'
+)
 
       setLoading(false)
 
@@ -432,7 +432,7 @@ value={d.name}
 <div>
 
 <Label>
-Виконроб
+Конструктор
 </Label>
 
 
@@ -445,7 +445,7 @@ defaultValue=""
 >
 
 <option value="" disabled>
-Оберіть виконроба
+Оберіть конструктора
 </option>
 
 
